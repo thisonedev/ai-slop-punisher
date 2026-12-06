@@ -77,7 +77,7 @@ This is the full list. A project-specific fork of this skill (e.g. a lesson-writ
 
 ## The Rules
 
-Thirty-seven rules in seven groups. The critical rule is fabrication (group G). All other rules carry the same weight (-4 per hit).
+Thirty-eight rules in seven groups. The critical rule is fabrication (group G). All other rules carry the same weight (-4 per hit).
 
 ### A. Content and Claims
 
@@ -315,7 +315,7 @@ After:
 
 #### C4. Passive voice and subjectless fragments
 
-Patterns: hiding the actor ("the file gets deleted" when the user deletes it). Dropping the subject entirely ("no configuration file needed," "the results are preserved automatically"). Turning a plain verb into a noun and passing it through a formal passive verb ("a cancel is issued," "a retry is triggered," "a request is made") instead of naming who acts.
+Patterns: hiding the actor ("the file gets deleted" when the user deletes it). The "get" passive ("gets dropped," "gets added," "gets checked," "get flattened") is the same fault in a casual coat: name who or what acts. Dropping the subject entirely ("no configuration file needed," "the results are preserved automatically"). Turning a plain verb into a noun and passing it through a formal passive verb ("a cancel is issued," "a retry is triggered," "a request is made") instead of naming who acts.
 
 Why this is wrong: the sentence has no one doing the action. Active voice is clearer and more direct. The nominalized version adds a second cost: a modifier like "too late" hangs on the issuing, so the reader has to work out what the lateness is measured against (here, the block already having finished).
 
@@ -663,7 +663,7 @@ Filler phrases:
 - "it is important to note that the data shows" → "the data shows"
 - "deleted in one shot" → "deleted in a single operation" (or "deleted entirely" if no operation count matters)
 
-Hollow intensifiers (cut unless the writer's voice earns them): genuinely, truly, really, to be honest, quite frankly, let's be clear, literally, honestly, actually, fundamentally, crucially, inherently, inevitably.
+Hollow intensifiers (cut unless the writer's voice earns them): genuinely, truly, really, real ("the ceiling is real," "real privacy," "a real page"), to be honest, quite frankly, let's be clear, literally, honestly, actually, fundamentally, crucially, inherently, inevitably.
 
 Asserted obviousness (when the reader will struggle): clearly, simply, just, easy, obviously.
 
@@ -777,6 +777,27 @@ Before:
 
 After:
 > The new feature releases next Tuesday. The CLI flags reuse the config file's naming: `max_retries` becomes `--max-retries`. The callback follows the quickstart example's pattern, passed as a property of the options object that already has `modelSrc`. If the input is malformed, the parser throws a `SyntaxError`. The results are sorted by score descending, so `results[0]` is the top match. The handler subscribes to the download event. It takes the whole set because the llama.cpp add-on decodes the sequences in one batch. `diffusion({ modelId, prompt })` runs the generation and returns a `DiffusionResult`.
+
+#### F3. Idioms and figurative slang
+
+Words to watch: a stock phrase or figure of speech used where a plain statement of the fact would do.
+
+- **Trading and sports idiom:** "easy points," "the easy points live," "low-hanging," "marginal point," "ceiling" as a metaphor for a score limit when no limit is named, "lever" (the third lever), "move the needle."
+- **Startup and dev slang:** "dogfood," "hack" (a static manifest hack), "the trap," "the pitch," "sweet spot," "under the hood," "heavy lifting."
+- **Journey and obstacle figures:** "caught me out," "tripped me up," "against the grain," "dragging the full record around," "bolted on," "fall apart," "full stop," "gut check," "sit with it," "chasing" (as in chasing a score).
+- **Durability and ranking figures:** "ages the worst," "sturdier," "earns its keep," "wins outright," "honor system."
+- **Motion and body verbs for abstract things:** "pushed" (a score, a reader), "embedded" (a person on a team), "turns up in Google," "sits right there in the source."
+- **Effort and cost figures:** "the pain in this space," "an afternoon of work," "close to free," "worth knowing."
+
+Why this is wrong: each phrase borrows an image from another field and leaves the reader to translate it back to the fact. "Ages the worst" never says what breaks or when. "Easy points" turns a small amount of work into a game score. "Pushed the score down" gives a measurement a physical push. The phrase also dates the prose: slang from one year reads as filler the next. The fix is always the same: state the fact the phrase stands in for (what breaks, what it costs, what changed) or cut the sentence. Dev-community terms with a settled technical meaning (a "hotfix," "technical debt," a "race condition") are not idioms. Quoting someone else's phrase is also exempt.
+
+Before:
+> The quoting script is the part that ages the worst. The agent discovery files are where the easy points live, and they are an afternoon of work. Two subtleties caught me out. The one trap I did not see coming was the LLMS directive.
+
+After:
+> The quoting script depends on Mintlify's current parser. If Mintlify fixes it, half these fixes will become unnecessary. The agent discovery files come first because they take the least work. I hit two problems here. The LLMS directive was the one problem I did not see coming.
+
+Run this rule as a read-through, not a word search. The list above is a sample of figures seen in real drafts. Most idioms are not on any list, so read each sentence and ask whether a literal reader would understand it without translating. A single idiom in a long piece is a minor hit. Three or more in one section is a cluster and fails the rule.
 
 ### G. Trust
 
