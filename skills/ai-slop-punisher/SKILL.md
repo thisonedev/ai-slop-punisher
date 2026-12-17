@@ -77,7 +77,7 @@ This is the full list. A project-specific fork of this skill (e.g. a lesson-writ
 
 ## The Rules
 
-Thirty-eight rules in seven groups. The critical rule is fabrication (group G). All other rules carry the same weight (-4 per hit).
+Forty-two rules in seven groups. The critical rule is fabrication (group G). All other rules carry the same weight (-4 per hit).
 
 ### A. Content and Claims
 
@@ -95,7 +95,9 @@ After:
 
 #### A2. Promotional and marketing language (marketing smell)
 
-Words to watch: boasts, vibrant, rich (figurative), profound, enhancing, showcasing, exemplifies, commitment to, natural beauty, nestled, in the heart of, groundbreaking (figurative), renowned, breathtaking, must-visit, stunning, robust, cutting-edge, seamless, powerful, in this piece, we'll walk through, here's the thing, in today's [adjective] landscape, navigate the landscape, at the end of the day, when it comes to, at its core, in today's world, in the age of, in the world of, in terms of, going forward, it's worth noting, it's important to note, the reality is, the truth is, comes up.
+Words to watch: boasts, vibrant, rich (figurative), profound, enhancing, showcasing, exemplifies, commitment to, natural beauty, nestled, in the heart of, groundbreaking (figurative), renowned, breathtaking, must-visit, stunning, robust, cutting-edge, seamless, powerful, in this piece, we'll walk through, here's the thing, in today's [adjective] landscape, navigate the landscape, at the end of the day, when it comes to, at its core, in today's world, in the age of, in the world of, in terms of, going forward, it's worth noting, it's important to note, the reality is, the truth is, comes up, effortless, effortlessly, blazing-fast, lightning-fast, state-of-the-art, world-class, best-in-class, unparalleled, unmatched, next-level, next-generation, take it to the next level, take it to new heights, skyrocket, future-proof, all-in-one, simple yet powerful, in just a few clicks, ultimate guide, must-have, actionable insights, drive results, drive impact, thought leadership, add value, value-add, stay ahead of the curve, gain a competitive edge, growth engine, growth flywheel.
+
+Context-dependent: "best practices," "out of the box," and "single source of truth" have real engineering uses. Flag them only when nothing concrete follows: which practice, what works without setup, what data lives there. Likewise, flag "state-of-the-art," "next-generation," "unmatched," and "add value" only as praise. A named benchmark, an established category ("next-generation sequencing"), an unmatched bracket, or a value added to a set is not a hit.
 
 Why this is wrong: neutral description slides into an ad. The piece sounds like it is selling the subject instead of describing it. Filler phrases anchor the prose in vague generality.
 
@@ -212,6 +214,7 @@ These words appear far more often in post-2023 text and tend to cluster. They ar
 > highlighting → pointing out
 > holistic → complete, whole
 > in essence → essentially, in short
+> innovative → new, or say what it does differently
 > intricate → complex
 > key (as filler) → important
 > landscape (figurative) → field, area
@@ -221,6 +224,7 @@ These words appear far more often in post-2023 text and tend to cluster. They ar
 > moat → advantage
 > move the needle → shift the metric
 > multifaceted → varied, multi-part
+> myriad, a myriad of → many, or give the number
 > navigating (figurative) → handling
 > north star → main goal
 > nuanced (as filler) → subtle, complex
@@ -231,13 +235,14 @@ These words appear far more often in post-2023 text and tend to cluster. They ar
 > pipeline (as vague metaphor for a generic process, not a real CI/CD, data, ML, build, or shell pipeline) → workflow, process, or name the actual tool
 > pipes (as filler for feeds, sends) → feeds, sends
 > pivotal → key, central
+> plethora, a plethora of → many, or give the number
 > plus (as filler transition) → and, also, cut
 > profound → deep, strong
 > realm → area, field
 > remarkable → notable
 > renowned → known, well-known
 > revolutionary → major, new
-> revolutionise → change, transform
+> revolutionise, revolutionize → change, transform
 > robust (outside engineering) → solid
 > seamless → smooth, no friction
 > showcase → show
@@ -280,6 +285,8 @@ After:
 #### C2. Negative parallelisms
 
 Patterns to watch: a first clause that sets up a foil, and a second clause that delivers the real point. Common shapes include "not just X, but Y" and "X rather than Y" and "It's not just about X, it's Y." The tailing-negation fragment is a sibling: a "no guessing" or "no wasted motion" stuck on at the end of a sentence. Its positive counterpart, the comma-appended scope tail (", on every request"), is under C13. A further variant restates a restrictive "just" or "only" with a redundant negative tail: "produces just the translated string, nothing else." A cross-sentence variant splits the foil and the point into two sentences: "These values don't hedge the way `likely-fits` does. The check measured this file against this device." The first sentence defines the subject by what a different thing does, and the second sentence carries the real claim.
+
+Slogan variants count too: "Less X, more Y," "X is more than Y," "X isn't optional. It's essential." Say what to change, what else X involves, or what breaks without X. A measured comparison ("the file is more than 2 GB") is not a hit.
 
 Why this is wrong: the construction sets up a fake contrast to make the second clause stick. A real point does not need a foil. In the redundant-tail variant, "nothing else" says the same thing "just" already said, just louder. In the cross-sentence variant, the reader has to recall what the comparison target meant before learning anything about the subject. State the subject's property directly, and name the contrast only if the reader needs it.
 
@@ -333,7 +340,7 @@ Ordinary passive is acceptable when the actor is unknown or irrelevant.
 
 #### C5. Rhythmic signs
 
-Words to watch: a clause wedged into the middle of a subject-verb pair, set off by commas or parens. Three-plus consecutive sentences under eight words. "The first wall is... The second wall is..." numbered list in paragraph clothes. "Short sentence. Then another. Then another." parataxis. Every paragraph the same length, same template. A sentence that opens with a backticked reference and never names a verb. A single colon-introduced sentence running a conditional, an action, and a purpose. Parallel doubling: two consecutive sentences, or two clauses joined by a bare "and," with different subjects and a matching sentence shape, often the same verb ("[A] shows X. [B] shows Y." or "[A] stays X, and [B] sets Y") to imply a comparison instead of a comparison word. Recap-pivot opener: a piece in a series opens with "The previous [lesson/section/chapter] did X. This one does Y," with the two documents as the grammatical subjects and "this one" as the pivot. It is parallel doubling across a lesson boundary, and it counts even when the two sentence shapes do not match.
+Words to watch: a clause wedged into the middle of a subject-verb pair, set off by commas or parens. Three-plus consecutive sentences under eight words. "The first wall is... The second wall is..." numbered list in paragraph clothes. "Short sentence. Then another. Then another." parataxis. Every paragraph the same length, same template. A sentence that opens with a backticked reference and never names a verb. A single colon-introduced sentence running a conditional, an action, and a purpose. Parallel doubling: two consecutive sentences, or two clauses joined by a bare "and," with different subjects and a matching sentence shape, often the same verb ("[A] shows X. [B] shows Y." or "[A] stays X, and [B] sets Y") to imply a comparison instead of a comparison word. Recap-pivot opener: a piece in a series opens with "The previous [lesson/section/chapter] did X. This one does Y," with the two documents as the grammatical subjects and "this one" as the pivot. It is parallel doubling across a lesson boundary, and it counts even when the two sentence shapes do not match. Staccato slogans: "No X. No Y. Just Z.", "Not X. Just Y.", "Better X. Better Y. Better Z." One-sentence paragraphs used for drama: merge each into the paragraph it belongs to (a short paragraph that carries a step, a warning, or a code lead-in is fine).
 
 Why this is wrong: the prose has a structural rhythm or template that the content does not need. The reader feels the cadence before the meaning. Each pattern is a different way the model imposes a structure on the prose. Parallel doubling in particular borrows the shape of a comparison without the word that would make it one, so the reader has to infer the relationship the sentence never states. The recap-pivot opener does the same with two documents. Recapping the previous lesson is ordinary teaching and is not the hit. The hit is the recap written only as a foil for the pivot, with the lessons doing work the reader did (see G2) and "this one" there to mirror "the previous." Name the reader as the actor and join the two sentences with a real connector. In coding-academy lessons, the chapter-transition teaser ("Now that we've done X, we're going to Y") is the allowed form.
 
@@ -364,6 +371,8 @@ After:
 #### C6. Repetition and variation
 
 Words to watch: the same significant word three or more times in a six-paragraph span. Swapping in a synonym to dodge repetition ("protagonist" → "main character" → "central figure" → "hero" in the same piece). A distinct sub-case: "the same" (or "just like," "similarly," "as with") reused three or more times as connective tissue to tie new material back to something already established, instead of a real transition.
+
+Also flag three or more consecutive sentences starting with the same word: lead with the action, result, or object instead (numbered steps and reference entries are exempt), and the same point restated in every section: say it once, where it is strongest.
 
 Why this is wrong: the prose has a hidden problem. Either the writer is repeating a word because the sentence is hard to write, or the writer is cycling synonyms because the model flagged "repetition" and they reacted. The first is a structural fix; the second is the elegant-variation sign. The "the same" callback is a third variant: instead of a synonym crutch, it's a continuity crutch. The word "same" itself becomes the tic, standing in for a transition the writer didn't build. Exception: in Solidity content, "call"/"caller"/"callable" name one fixed mechanism (see What NOT to Flag) and repeating them is not the "protagonist" problem. Outside Solidity, "call" gets no such pass; see F2.
 
@@ -661,6 +670,7 @@ Filler phrases:
 - "at this point in time" → "now"
 - "in the event that you need help" → "if you need help"
 - "it is important to note that the data shows" → "the data shows"
+- "it goes without saying that the key expires" → "the key expires"
 - "deleted in one shot" → "deleted in a single operation" (or "deleted entirely" if no operation count matters)
 
 Hollow intensifiers (cut unless the writer's voice earns them): genuinely, truly, really, real ("the ceiling is real," "real privacy," "a real page"), to be honest, quite frankly, let's be clear, literally, honestly, actually, fundamentally, crucially, inherently, inevitably.
@@ -677,7 +687,11 @@ Why this is wrong: the sentence has filler doing the work of a real verb. The in
 
 #### E2. Throat-clearing openers
 
-Words to watch at the start of a sentence: certainly, moreover, additionally, furthermore, indeed, undoubtedly, needless to say, as we can see, all in all, in conclusion, in summary, overall, ultimately, that said, let me be clear, I'll be honest, the uncomfortable truth is, here's the thing, absolutely, sure, great question, I'd be happy to, as an AI, as a language model.
+Words to watch at the start of a sentence: certainly, moreover, additionally, furthermore, indeed, undoubtedly, needless to say, as we can see, all in all, in conclusion, in summary, overall, ultimately, that said, let me be clear, I'll be honest, the uncomfortable truth is, here's the thing, absolutely, sure, great question, I'd be happy to, as an AI, as a language model, the bottom line is, by following these steps.
+
+Stock openers for a piece or section: "in an era where," "in the digital age," "in an increasingly digital world," "now more than ever," "more important than ever," "with the rise of," "as X continues to evolve," "have you ever wondered," "imagine a world where," "let's face it," "as we all know," "gone are the days of," "whether you're a beginner or a seasoned pro," "before we get started," "we're excited to announce," "look no further," "you're not alone." Start with the reader's problem or the change itself. "Imagine" marking a hypothetical (see G1) is not a hit, and neither is a "whether" that names a real branch ("whether you use npm or pnpm").
+
+Stock endings: "one thing is clear," "the possibilities are endless," "embrace change," "embrace the future," "what are you waiting for?", "start your journey today." End on the last concrete point or the next step.
 
 Model-specific first-word patterns: "Here" (here is, here's, here are), "Step" as a paragraph opener, "Introduction" as a sentence opener, "Title" as a sentence opener, "Creating" as a sentence opener, "Based on" as a sentence opener, "According to" as a sentence opener.
 
@@ -693,7 +707,7 @@ After:
 
 #### E3. Sycophantic and servile tone
 
-Patterns: "great question!", "you're absolutely right!", "of course!", "I hope this helps!", "would you like me to...?", "let me know if you need more," "happy to help." Overly positive adjectives for ordinary claims.
+Patterns: "great question!", "you're absolutely right!", "of course!", "I hope this helps!", "would you like me to...?", "let me know if you need more," "happy to help," "happy coding!", "happy writing!" Overly positive adjectives for ordinary claims.
 
 Why this is wrong: the tone reads as chatbot correspondence. It got pasted where a doc was wanted.
 
@@ -706,6 +720,8 @@ After:
 #### E4. Signposting and reveals
 
 Patterns: "let's dive in," "let's explore," "let's break this down," "here's what you need to know," "now let's look at," "without further ado," "in this piece, we'll walk through...". "What if I told you...", "Think about it:", "Plot twist:", "Here's the kicker:". Noun phrase, then a colon, then a lowercase dramatic payoff ("The detail that makes it work: a separate agent grades it."). Self-answered Q and A pairs. Closing on a manufactured aphorism, cute metaphor, or fake-deep one-liner.
+
+Also watch for "let's take a closer look," "spoiler alert," "let that sink in," "what sets X apart is," "but what does this mean for you?", "think of it as" in front of a simple idea (an analogy for a hard idea is fine), and a "Key takeaways" list that only repeats the headings.
 
 Why this is wrong: the sentence announces what it is about to do, sets up an unearned payoff, or closes on manufactured wisdom. The piece reads like a tutorial script. The fake-deep closing replaces the last concrete point with a quotable closer.
 
@@ -720,6 +736,8 @@ After:
 #### F1. Excessive hedging and wrong-hedge directives
 
 Patterns: stacked qualifiers around a claim the writer holds. "It could potentially possibly be argued that..." "While X has advantages, it also has drawbacks" used as a paragraph template rather than an earned tradeoff.
+
+Vague hedges count too: "it seems like," "it may be the case that." Commit to the claim or cut it. Keep the hedge when the writer is reporting real uncertainty.
 
 Wrong-hedge in technical docs: "you might need to X" when X is required. "You may need to X." "You could X" when X is required. "It's recommended to X" when X is required.
 
