@@ -67,7 +67,7 @@ A fifth medium alongside docs, blog posts, READMEs, and reference pages (see "Ma
 
 - **Welcome-to opener, once per chapter or lesson (relaxes E1).** "Welcome to [course/chapter/lesson name]!" is allowed as the literal opening line, with exactly one exclamation mark. E1's general rule (once per *portal*, not a recurring opener) still governs everywhere outside that one opening line: "welcome to" mid-lesson is still filler, and exclamation marks still cap at one earned use per piece.
 - **Fact-dump opening line (relaxes E4).** A chapter or lesson may open with "In this first lesson, we're going to..." or "In this lesson, we'll walk through...". Opening line only; the same framing mid-lesson is still signposting.
-- **"Drift" in a real ML sense (relaxes F2).** "Drift" is allowed when it names a real phenomenon tied to a named model or metric ("model drift," "concept drift," "the fine-tuned adapter's outputs drift after N tokens"). Casual use ("things drift over time") is still banned; use "go stale" or "fall out of sync."
+- **"Drift" in a real ML sense (relaxes F2).** "Drift" is allowed when it names a real phenomenon tied to a named model or metric ("model drift," "concept drift," "the fine-tuned adapter's outputs drift after N tokens"). Casual use ("things drift over time") is still banned; use "become outdated" or "stop matching."
 - **Reused structural connectors (relaxes C6).** Short connectors like "we're going to," "we'd need to," "it's time to," "let's see how to" may repeat across a lesson or across lessons, since they're structural connectors, not content words. Reusing the exact same full sentence twice within one lesson is still a hit.
 - **Reused Summary-style closers (relaxes C6).** "Putting it together" and equivalent Summary-pattern closers may repeat across lessons, since Summary is a pattern category, not one fixed sentence. Reusing the identical sentence twice within one lesson still fails.
 - **Chapter-landing preview lines (relaxes E4).** A chapter landing page may open with "In this chapter, we cover X, Y, and Z" even though opening with a context dump instead of the task is otherwise discouraged. Landing pages only, not individual lesson bodies.
@@ -77,7 +77,7 @@ This is the full list. A project-specific fork of this skill (e.g. a lesson-writ
 
 ## The Rules
 
-Forty-two rules in seven groups. The critical rule is fabrication (group G). All other rules carry the same weight (-4 per hit).
+Forty-three rules in seven groups. The critical rule is fabrication (group G). All other rules carry the same weight (-4 per hit).
 
 ### A. Content and Claims
 
@@ -354,7 +354,7 @@ Before:
 > The completion chapters show what the model returned. The logging stream shows what was happening under the hood: every server-side SDK event and every per-model log line, in real time, streamed over the same RPC the rest of the SDK uses.
 
 After:
-> The completion chapters show what the model returned. Underneath it, the logging stream carries every server-side SDK event and per-model log line in real time, over the same RPC the rest of the SDK uses.
+> The completion chapters show what the model returned. Underneath it, the logging stream includes every server-side SDK event and per-model log line in real time, over the same RPC the rest of the SDK uses.
 
 Before:
 > `get_weather` stays in the prompt, and the two astrology tools set `deferLoading: true`.
@@ -506,7 +506,7 @@ After:
 
 #### C15. Ambiguous pronoun reference
 
-Pattern: a pronoun ("it," "its," "this," "that," "they") follows two or more singular nouns that could each take it, and proximity (the nearest noun) and topicality (the sentence's subject) point to different antecedents with nothing in the sentence to settle which one is meant: "The stream produces the translated string, and `texts[index]` holds its source" — "its" could be the stream's source or the string's source.
+Pattern: a pronoun ("it," "its," "this," "that," "they," "which") follows two or more singular nouns that could each take it, and proximity (the nearest noun) and topicality (the sentence's subject) point to different antecedents with nothing in the sentence to settle which one is meant: "The stream produces the translated string, and `texts[index]` holds its source" — "its" could be the stream's source or the string's source.
 
 Why this is wrong: the reader has to guess which noun the pronoun points back to instead of reading straight through. Name the referent instead of leaning on the pronoun.
 
@@ -542,7 +542,7 @@ Before:
 After:
 > If you know the vocal track's language, pass it as `vocalLanguage` (for example, `"es"`). `audioUnderstand()` then reports that language instead of the detected one.
 >
-> Pass both candidates to `assessModelFit` together. It checks them against one memory budget, so the result says whether both fit in memory together.
+> Pass both candidates to `assessModelFit` together. It checks them against one memory budget, so you learn whether both fit in memory together.
 
 #### C18. Additive "and" hiding a relation
 
@@ -567,6 +567,18 @@ Before:
 
 After:
 > An `unknown` result never stops the model from loading.
+
+#### C20. Repeated "which" clauses
+
+Pattern: two or more "which" clauses in one sentence, or in one paragraph, including two neighboring sentences that each end on ", which ...". Count the whole paragraph, since a check that stops at each period misses the second case.
+
+Why this is wrong: ", which" is the easy way to add one more fact to a finished sentence. Used twice, it gives the paragraph one shape over and over, and the reader has to work out each time what "which" points back to (see C15). Give one of the facts its own sentence, or attach it with a verb or a participle. Exempt the question word ("which model to load"), which opens no relative clause.
+
+Before:
+> Qwen3-TTS turns text into speech with voices that are built into the checkpoint, which makes it useful when you have no reference recording. We'll use its 1.7B CustomVoice build, which produces mono audio at 24 kHz.
+
+After:
+> Qwen3-TTS turns text into speech with voices that are built into the checkpoint, so you don't need a reference recording. We'll use its 1.7B CustomVoice build, which produces mono audio at 24 kHz.
 
 ### D. Style and Formatting
 
@@ -756,8 +768,8 @@ The technical-docs gate fires only when the draft has a fenced code block, three
 Words to watch:
 
 - **ship** → publish, release, roll out.
-- **drift** → go stale, fall out of sync.
-- **land** → ends up, arrives, sits.
+- **drift, go stale, go out of date, fall out of sync** → becomes outdated, stops matching.
+- **land** → is added to, is saved in, appears.
 - **lock in** → finalize, confirm, decide on.
 - **clean, cleanly** as a placeholder.
 - **stand up** as a placeholder.
@@ -772,6 +784,8 @@ Words to watch:
 - **throws, it throws** (bare, without naming the exception or error) → name the specific exception or error type instead (a TypeError, a ValueError, a custom error class). Exempt when the exception type immediately follows, as in "throws a TypeError if the input is empty."
 - **comes from, goes inside, lives in, sits in** (motion or location verbs standing in for the real relationship between a non-physical code entity, such as a callback, a value, or a config, and where it's defined or used) → defined in, copied from, passed as, is a property of, follows the pattern in. Exempt for a real physical or file-system location ("the config lives in `/etc/app.conf`" names a real path).
 - **arrive, arrives, come through, travel, flow into, goes to, moves to, routes to** (data/event motion verb: tokens, chunks, or deltas "arriving" or "coming through" instead of being emitted or sent, or pages, content, or changes "traveling" or "flowing" between repos, branches, or systems instead of being copied, synced, or published by a person or script) → emitted as, sent as, represented as, copied to, synced to, published to. Distinct from B1's `arrives` entry, which covers the product-launch filler sense ("the feature arrives next week"). Exempt for a literal physical or network movement described as such (a packet arriving at a socket, a request routed to a server, in a networking-layer explanation).
+- **line up, lines up** (with) → matches, is in the same order as. Exempt visual alignment on screen ("the columns line up").
+- **leaves X to, attaches X to, opens a reply** (physical actions standing in for what the code does) → "X has to," adds, includes, starts. Exempt a real file attachment and opening a file, socket, or connection.
 - **guess, best guess, top guess** (a placeholder for a deterministic top result, match, or highest-scoring item, when nothing in the computation is actually predicting or guessing) → top result, top match, highest-scoring result. Exempt when the value genuinely comes from a classifier, ASR system, LLM, or other probabilistic model output, where "guess" is standard domain language (an image classifier's top-1 guess, an ASR system's n-best guesses, an LLM's top-ranked token or completion).
 - **wire, wire up, wired, the wiring** (a placeholder for connect, register, attach, bind, or subscribe) → name the actual mechanism. Exempt for a real electrical/hardware connection or a literal wire protocol/wire format term.
 - **at once, all at once** (a reflexive tag for "handled in one batch," usually next to "whole," "all," "both," or "together," which already say it) → name the mechanism (in one batch, in one pass, in a single `decode()`), or cut it. Exempt when the sentence contrasts simultaneous with sequential processing and "at once" carries that contrast.
@@ -784,6 +798,7 @@ Why this is wrong: the verb sounds like a stand-in for a specific action. The ne
 - **A bare "it throws"** is the same failure applied to error handling: the reader still doesn't know what condition to catch.
 - **"Comes from" and "goes inside"** go a step further than vagueness: they borrow physical motion for something that has no physical existence, so the code reads as if it walks between locations on its own instead of being written and placed by a developer.
 - **"Arrive" and "come through"** apply the same borrowed motion to a stream of tokens, chunks, or events: nothing travels anywhere or passes through a channel, the runtime emits or sends the value, and both verbs quietly drop which one. "Travel" and "flow into" do the same for content between repos or systems: nothing moves, a person or script copies, syncs, or publishes the file, and the motion verb hides which one.
+- **"Line up," "go out of date," "leaves," and "attaches"** picture code and text as objects that stand in rows, travel, or hold things. The plain verb says what is true: the orders match, the text is outdated, the output includes the value.
 - **"Guess"** cuts the other way: applied to a deterministic sort over known scores, it invents uncertainty that isn't there, when the real failure is overclaiming rather than underspecifying.
 - **"Wire" and "wired"** borrow an electrical image for any kind of connection, so the reader never learns whether it's a function call, an event subscription, or a dependency-injection binding.
 - **"At once"** is redundant next to "whole," "all," or "together," and ambiguous on its own: it can mean simultaneously or immediately. Either way it hides whether the work is one batch, one pass, or one function.
@@ -791,10 +806,10 @@ Why this is wrong: the verb sounds like a stand-in for a specific action. The ne
 - **"Request"** is its own trap inside that fix: reaching for it as the generic swap for "call" quietly asserts a network round trip, which is a fabrication-adjacent problem (see G1) when the actual call is local or in-process.
 
 Before:
-> The new feature ships next week. The release lands on a Tuesday. The naming structure from the config file carries into the CLI flags. The callback comes from the quickstart example and goes inside the options object that already carries `modelSrc`. If the input is malformed, it throws. The results are sorted by score descending, so `results[0]` is the top guess. The handler is wired up to the download event. It takes the whole set at once, and the llama.cpp add-on decodes them together. The generation call is `diffusion({ modelId, prompt })`, and the call returns a `DiffusionResult`. Public content flows into the private repo, and finished pages travel back to the public one once they are ready.
+> The new feature ships next week. The release lands on a Tuesday. The naming structure from the config file carries into the CLI flags. The callback comes from the quickstart example and goes inside the options object that already carries `modelSrc`. If the input is malformed, it throws. The IDs line up with the rows, and the cached copy goes out of date after an hour. The results are sorted by score descending, so `results[0]` is the top guess. The handler is wired up to the download event. It takes the whole set at once, and the llama.cpp add-on decodes them together. The generation call is `diffusion({ modelId, prompt })`, and the call returns a `DiffusionResult`. Public content flows into the private repo, and finished pages travel back to the public one once they are ready.
 
 After:
-> The new feature releases next Tuesday. The CLI flags reuse the config file's naming: `max_retries` becomes `--max-retries`. The callback follows the quickstart example's pattern, passed as a property of the options object that already has `modelSrc`. If the input is malformed, the parser throws a `SyntaxError`. The results are sorted by score descending, so `results[0]` is the top match. The handler subscribes to the download event. It takes the whole set because the llama.cpp add-on decodes the sequences in one batch. `diffusion({ modelId, prompt })` runs the generation and returns a `DiffusionResult`. A sync job copies public content into the private repo, and you copy a finished page back to the public one once it is ready.
+> The new feature releases next Tuesday. The CLI flags reuse the config file's naming: `max_retries` becomes `--max-retries`. The callback follows the quickstart example's pattern, passed as a property of the options object that already has `modelSrc`. If the input is malformed, the parser throws a `SyntaxError`. The IDs are in the same order as the rows, and the cached copy becomes outdated after an hour. The results are sorted by score descending, so `results[0]` is the top match. The handler subscribes to the download event. It takes the whole set because the llama.cpp add-on decodes the sequences in one batch. `diffusion({ modelId, prompt })` runs the generation and returns a `DiffusionResult`. A sync job copies public content into the private repo, and you copy a finished page back to the public one once it is ready.
 
 #### F3. Idioms and figurative slang
 
@@ -837,15 +852,15 @@ After:
 
 #### G2. Anthropomorphization
 
-Patterns: the model sees, the model decides, the model thinks, the model wants, the model knows, the model chooses. "As an AI," "as a language model," "I am a large language model." Hallucinate, hallucinates, hallucinated. Beyond the model: hands, hands us, hands back, gives us, gives you (as a human handing gesture standing in for a non-human software component, such as an SDK, a function, or a callback, passing or returning a value) → use passes, invokes with, calls back with, returns instead. where the model is, how far the model has to go, the model is at step N (a spatial or journey metaphor for a progress counter) → name the counter directly (current step, steps remaining, step N of M). sets, declares, opts in, asks for (a tool definition, config object, or route described as performing the configuration a developer wrote: "the two tools set `deferLoading: true`") → name the developer as the actor (we set, you set) or state the resulting property (is deferred with, has). Exempt when the code performs the action at runtime (a constructor that sets a field, a module that registers itself on import). hedges, doesn't hedge, commits to, is confident (a value, label, or result described as taking an epistemic stance: "these values don't hedge") → say whether the value is measured or estimated, and by what.
+Patterns: the model sees, the model decides, the model thinks, the model wants, the model knows, the model chooses. "As an AI," "as a language model," "I am a large language model." Hallucinate, hallucinates, hallucinated. Beyond the model: hands, hands us, hands back, gives us, gives you (as a human handing gesture standing in for a non-human software component, such as an SDK, a function, or a callback, passing or returning a value) → use passes, invokes with, calls back with, returns instead. where the model is, how far the model has to go, the model is at step N (a spatial or journey metaphor for a progress counter) → name the counter directly (current step, steps remaining, step N of M). sets, declares, opts in, asks for (a tool definition, config object, or route described as performing the configuration a developer wrote: "the two tools set `deferLoading: true`") → name the developer as the actor (we set, you set) or state the resulting property (is deferred with, has). Exempt when the code performs the action at runtime (a constructor that sets a field, a module that registers itself on import). hedges, doesn't hedge, commits to, is confident (a value, label, or result described as taking an epistemic stance: "these values don't hedge") → say whether the value is measured or estimated, and by what. tells, says (a field, flag, option, value, or text described as speaking: "`status` tells you the result," "the flag tells the SDK which addon to use," "the text says") → state what the value is or what it controls (`status` is the result, the flag selects the addon), or state the fact from the text directly. Exempt a person speaking and a quoted message.
 
-Why this is wrong: the model is described as a person with intentions. The next sampled token is not a decision. The prompt including the image is not the model seeing it. State the concrete event. Drop the imagined inner life. The same failure extends past "the model": an SDK or callback described as "handing" data to a person borrows a social gesture for a mechanical invocation. Name the mechanism instead. "Where the model is" and "how far it has to go" borrow a journey for a plain progress counter: the model has no location and no road ahead of it, only a step count. A tool definition that "sets" its own flag is the same borrowing applied to static configuration: the definition is data, the developer wrote the flag, and the active verb hides who did. A value that "hedges" borrows a writer's caution: a number has no confidence of its own, only a source (a measurement or an estimate) that the sentence should name.
+Why this is wrong: the model is described as a person with intentions. The next sampled token is not a decision. The prompt including the image is not the model seeing it. State the concrete event. Drop the imagined inner life. The same failure extends past "the model": an SDK or callback described as "handing" data to a person borrows a social gesture for a mechanical invocation. Name the mechanism instead. "Where the model is" and "how far it has to go" borrow a journey for a plain progress counter: the model has no location and no road ahead of it, only a step count. A tool definition that "sets" its own flag is the same borrowing applied to static configuration: the definition is data, the developer wrote the flag, and the active verb hides who did. A field that "tells" you something borrows a speaker: it holds a value that your code reads. A value that "hedges" borrows a writer's caution: a number has no confidence of its own, only a source (a measurement or an estimate) that the sentence should name.
 
 Before:
-> The model sees the image and decides whether to call the tool. The LLM hallucinates the cache key when the key is missing. The SDK invokes it repeatedly while the model downloads, each time handing us `{ percentage, downloaded, total }`. `step` and `totalSteps` tell you where the model is and how far it has to go. The two astrology tools set `deferLoading: true`.
+> The model sees the image and decides whether to call the tool. The LLM hallucinates the cache key when the key is missing. The SDK invokes it repeatedly while the model downloads, each time handing us `{ percentage, downloaded, total }`. `step` and `totalSteps` tell you where the model is and how far it has to go. The two astrology tools set `deferLoading: true`. The `modelType` option tells the SDK which addon to use.
 
 After:
-> The prompt includes the image. The next sampled token may be a tool call. When the key is missing, the SDK returns the cache miss and the call falls back to the source. The SDK invokes it repeatedly while the model downloads, each time passing `{ percentage, downloaded, total }`. `step` and `totalSteps` tell you the current step and how many steps remain. We set `deferLoading: true` on the two astrology tools.
+> The prompt includes the image. The next sampled token may be a tool call. When the key is missing, the SDK returns the cache miss and the call falls back to the source. The SDK invokes it repeatedly while the model downloads, each time passing `{ percentage, downloaded, total }`. `step` is the current step and `totalSteps` is the number of steps. We set `deferLoading: true` on the two astrology tools. The `modelType` option selects the addon.
 
 #### G3. Vague claims
 

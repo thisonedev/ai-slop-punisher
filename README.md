@@ -31,7 +31,7 @@ The skill returns:
 
 ## Scoring
 
-The ruleset has forty-two rules in seven groups. A draft starts at 100 and
+The ruleset has forty-three rules in seven groups. A draft starts at 100 and
 loses 4 points for each rule that fires. Fabrication is the one critical rule:
 if it fires, the score is capped at 30.
 
